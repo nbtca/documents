@@ -61,7 +61,7 @@ DeepSeek V4.1 Flash（API 名 `deepseek-flash`）是当前最便宜的可用编�
 | 排序 | harness | 配置难度 | 使用效果 | 说明 |
 | --- | --- | --- | --- | --- |
 | 1 | Claude Code / Claude 桌面端 | 低 | 最好 | CLI 把变量写进 `settings.json` 的 `env` 块，删掉即恢复，不污染 shell；桌面端在开发者模式的第三方推理里填地址与 Key |
-| 2 | Codex（CLI、桌面端与 VS Code 插件） | 最低 | 好 | 一键脚本写 `~/.codex/config.toml`，三端共用一份；DeepSeek 侧没有联网搜索，要把 `web_search` 关掉 |
+| 2 | Codex（CLI、桌面端与 VS Code 插件） | 最低 | 好 | 一键脚本写 `~/.codex/config.toml`，三端共用一份；Codex 0.164 或更新版本可用 DeepSeek Alpha Search |
 | 3 | OpenCode | 低 | 中 | `/connect` 选 DeepSeek 填 Key；Zen 免费模型在 TUI 或桌面端的模型列表里另选 |
 | 4 | Kimi Code（CLI 与桌面端） | 最低 | 中 | DeepSeek 是预置供应商，模型列表里直接选再填 Key |
 | 5 | Qoder CN | 低 | 中 | 预置供应商，或按 OpenAI Compatible 自定义模型；自定义模型由服务商 API 账户结算，不消耗 Credits |
@@ -94,7 +94,7 @@ DeepSeek V4.1 Flash（API 名 `deepseek-flash`）是当前最便宜的可用编�
 
 **Claude 桌面端**：桌面端不需要改配置文件，用客户端自带的第三方推理入口。先停在登录页别点继续，打开左上角菜单 Help → Troubleshooting → Enable developer mode，再进 Developer → Configure third-party inference，Gateway Base URL 填 `https://api.deepseek.com/anthropic`，API Key 填 DeepSeek 的 Key，选 Apply locally，客户端会自动重启生效。要改回官方登录，回到同一个位置把这份配置重置掉即可，过程见[这篇图文步骤](https://cloud.tencent.com/developer/article/2667350)。
 
-**Codex**：DeepSeek 原生支持 Responses API，官方一键脚本会备份原配置并写入 `~/.codex/models.json` 与 `config.toml`。手动配置时在 `config.toml` 里改成：
+**Codex**：DeepSeek 原生支持 Responses API，官方一键脚本会备份原配置并写入 `~/.codex/models.json` 与 `config.toml`。下面是不开启 Codex 联网搜索的手动配置示例：
 
 ```toml
 model = "deepseek-flash"
@@ -112,7 +112,11 @@ wire_api = "responses"
 experimental_bearer_token = "<你的 DeepSeek API Key>"
 ```
 
-桌面端与 VS Code 插件读同一份配置，改完重启应用即生效，不需要单独设置。做法见 [Integrate with Codex](https://api-docs.deepseek.com/quick_start/agent_integrations/codex)。
+桌面端与 VS Code 插件读同一份配置，改完重启应用即生效，不需要单独设置。做法见 [DeepSeek 接入 Codex](https://api-docs.deepseek.com/zh-cn/quick_start/agent_integrations/codex/)。
+
+- 想联网：Codex 需为 0.164 或更新版本。DeepSeek 一键脚本 1.5.0 对 Flash 和 Pro 默认开启 Alpha Search；重新运行脚本并选择 Flash 或 Pro，会移除此前的 `web_search = "disabled"`。手动开启时，删除顶层的 `web_search = "disabled"`，在 `[features]` 中设置 `standalone_web_search = true`，并在 `[model_providers.deepseek]` 中设置 `supports_standalone_web_search = true`。
+- 想关闭 Codex 联网搜索：保留或重新加上示例里的顶层 `web_search = "disabled"`，然后重启 Codex。
+- 计费：Alpha Search 使用独立的 Search 和 Fetch API，两者分别按每 1,000 次成功请求 5 元计费。模型调用触发的服务端搜索和抓取不另收工具调用费，但返回内容仍计入模型 Token 用量。详见 [DeepSeek 定价](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)。
 
 ### OpenCode Go
 
