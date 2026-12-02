@@ -49,7 +49,7 @@ pnpm dev
 
 `pnpm build` 产出静态站点到 `dist/`，`pnpm lint` 跑 ESLint，拼写检查以警告形式混在其中。仓库目前没有测试。
 
-**写一篇博客**不需要懂前端，完整流程见[撰写并发布你的第一篇 NBTCA 博客](/process/2025/nbtca-post)。要点：文章放在 `src/pages/posts/`，文件名用英文，图片放同级的 `_assets/`；开头的 frontmatter 照抄一篇现有文章，其中 `layout` 是相对路径，文章放得越深，前面的 `../` 越多。
+**写一篇博客**不需要懂前端，完整流程见[撰写并发布你的第一篇 NBTCA 博客](/process/2025/nbtca-post)。要点：文章放在 `src/pages/posts/`，文件名用英文；图片放在 `public/images/posts/`，用 WebP 格式，封面写成 `https://nbtca.space/images/posts/…` 的完整网址。
 
 **加一个页面**：在 `src/pages/` 下新建 `.astro` 文件，套上 `BaseLayout`；交互部分写成 React 或 Vue 组件，放进 `src/components/`，导航链接在 `HeaderNavigation.tsx` 的 `menuItems` 里加。
 
