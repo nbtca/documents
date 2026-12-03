@@ -7,24 +7,17 @@ maintainers:
 
 # 快速上手 NBTCA 的 GitHub 工作流
 
-NBTCA 在 GitHub 上管理事务和代码。每件事用一个 Issue 跟踪。修改在自己的分支上完成，再通过 Pull Request 请求合并，由其他人评审。本文带你完整地走一遍这个流程。
+NBTCA 在 GitHub 上管理事务和代码。本文先说明怎样查看和参与一件事务，再带你在网页上改一次文件，最后用 Pull Request 提交修改。
 
 ## 为什么使用 GitHub 工作流
 
-NBTCA 的工作常有下面几种情况：
-
-- 多个成员参与同一件事；
-- 同一时间有多件事在进行；
-- 不同时间段的事情并行推进。
-
-GitHub 工作流用 [Git](https://git-scm.com) 管理这些工作。很多事务也与协会的代码库直接相关。
+协会里常常是几个人一起做一件事，同一段时间又有好几件事在推进。在群里讨论，过几天就找不到谁在做什么、做到了哪一步。所以协会把每件事记成 GitHub 上的一个 Issue，用 [Git](https://git-scm.com) 管理修改。很多事务本来就要改协会的代码库，放在同一个地方也方便。
 
 ## 基本概念
 
-- **Issue**：一件事的跟踪单。谁在做、讨论的内容和完成状态都记录在 Issue 中。
-- **分支（branch）**：你自己的工作区。分支上的修改不影响主分支。
-- **Pull Request（PR）**：请求把你的修改合并到主分支。PR 也是评审和讨论的地方。
-- **合并（merge）**：评审通过后，修改进入主分支，这件事完成。
+一件事对应一个 Issue。谁在做、讨论了什么、做完没有，都记在 Issue 里。
+
+动手修改时，你在自己的分支（branch）上改。分支上的修改不影响主分支。改完以后，你创建一个 Pull Request（PR），请求把修改合并（merge）到主分支，其他人在 PR 里评审。评审通过、修改合并进主分支，这件事就完成了。
 
 ```mermaid
 flowchart TD
@@ -77,9 +70,9 @@ flowchart TD
 
    ![Subscribe](../assets/Subs.webp)
 
-Issue 的内容支持 Markdown 语法。
+Issue 的内容可以用 Markdown 语法写。
 
-你也可以在终端中用 GitHub CLI 查看 Issue：
+你也可以在终端里用 GitHub CLI 查看 Issue，`gh issue list` 列出 Issue，`gh issue view` 加上编号查看一个 Issue：
 
 ![gh-issue-list](../assets/gh-issue-list.webp)
 
@@ -97,7 +90,7 @@ Issue 的内容支持 Markdown 语法。
 
    ![Minecraft-Wiki-gh](../assets/Minecraft-Wiki-gh.webp)
 
-   你也可以用 git 命令克隆 wiki：
+   你也可以用 Git 命令克隆 wiki：
 
    ![Minecraft-Wiki-git](../assets/Minecraft-Wiki-git.webp)
 
@@ -115,7 +108,7 @@ Issue 的内容支持 Markdown 语法。
 
 ## 用 Pull Request 提交修改
 
-大多数多人协作的仓库都保护主分支。主分支必须随时可用，所以不能直接向主分支提交。所有修改先提交到自己的分支，评审通过后再合并。
+多人协作的仓库要保证主分支随时可用，所以一般会开启分支保护，不允许直接向主分支提交。修改要先提交到自己的分支，评审通过后再合并。
 
 1. 在你自己的分支上编辑和提交。
 
@@ -129,7 +122,7 @@ Issue 的内容支持 Markdown 语法。
 
    ![Reviewer-PR](../assets/Reviewer-PR.webp)
 
-4. 如果要在评审通过后自动合并，启用 Auto-Merge。
+4. 如果想在评审通过、必需的检查都通过后自动合并，启用 Auto-Merge。
 
    ![Auto-Merge](../assets/Auto-Merge.webp)
 
@@ -137,7 +130,7 @@ Issue 的内容支持 Markdown 语法。
 
 ![PR-Reviewer](../assets/PR-Reviewer.webp)
 
-评审人的操作：
+评审人按下面的步骤操作：
 
 1. 单击 Approve，批准修改。
 
@@ -147,4 +140,4 @@ Issue 的内容支持 Markdown 语法。
 
    ![Merge](../assets/Merge.webp)
 
-合并后，这件事完成。如果你想参与编写手册，见[写一页文档](/tutorial/manual/writing-documents)。
+合并后，这件事就完成了。如果想参与编写本手册，见[写一页文档](/tutorial/manual/writing-documents)。
