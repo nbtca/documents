@@ -7,33 +7,29 @@ maintainers:
 
 # 操作系统
 
-弄清今天主流系统的来路，以及它们之间那些至今还在给协作添麻烦的分歧。
+这篇讲 macOS、Windows 和 Linux 是怎么来的，以及它们之间哪些差别到今天还会给协作添麻烦。
 
 ## 概览
 
-你在社团里会遇到三种机器：macOS、Windows、某个 Linux 发行版。它们看起来各不相同，但按血缘只分两支。
+在协会里，你会遇到三种系统：macOS、Windows 和各种 Linux 发行版。按来历，它们只分两支。Linux 和 macOS 属于 Unix 一支，两者的命令、路径写法和权限模型很像，因为它们都大体遵循同一套接口标准。Windows 自成一支，从 Windows NT 发展而来，有自己的一套约定，很多地方和 Unix 不兼容。
 
-**Unix 一支**包括 Linux 和 macOS。两者的命令、路径写法、权限模型高度相似，因为它们共同遵循同一套接口规范。
-
-**Windows NT 一支**只有 Windows。它独立发展出自己的一整套约定，和上面那支在很多地方不兼容。
-
-本站文档里凡是要分平台写的地方，分歧几乎都能追到这条分界线上。知道这条线在哪，你就不必逐条去记差异。
+本站文档里要分平台写的地方，几乎都是因为这两支不同。知道了这一点，你就不必一条一条去记差异。
 
 ::: info 注
-本篇只写与本站读者有关的两条谱系，以及它们造成的具体差异。出处只限于标准组织和厂商的官方文档。完整的操作系统史有大量内容只有二手来源，本站不写没有一手依据的内容。
+本篇只写跟本站读者有关的两支系统，以及它们造成的具体差异。出处只用标准组织和厂商的官方文档。操作系统的完整历史有很多内容只有二手来源，本站不写。
 :::
 
-## Unix 这一支
+## Unix 一支
 
-Unix 由贝尔实验室在 1970 年前后开发。它此后分成学术界的 BSD 和商业界的 System V 两条路线，各自繁衍出一大批系统。
+Unix 是贝尔实验室在 1970 年前后开发的。后来它分成两条路线，学术界的 BSD 和商业公司的 System V，各自又衍生出很多系统。
 
-分支太多带来了兼容性问题，于是有了标准。今天这套接口由 [The Open Group](https://www.opengroup.org/membership/forums/platform/unix) 维护，正式名称是 Single UNIX Specification，与 IEEE 的 POSIX 合并为同一份文本，也就是本站多处引用的 [POSIX.1-2024](https://pubs.opengroup.org/onlinepubs/9799919799/)。UNIX 是注册商标，只有通过认证的系统才能这样称呼自己。
+系统一多，彼此就不兼容，于是有了标准。现在这套标准叫 Single UNIX Specification，由 [The Open Group](https://www.opengroup.org/membership/forums/platform/unix) 维护。它和 IEEE 的 POSIX 合成了同一份文本，也就是本站多处引用的 [POSIX.1-2024](https://pubs.opengroup.org/onlinepubs/9799919799/)。UNIX 是注册商标，只有通过认证的系统才能用这个名字。
 
 ### Linux
 
-Linux 是 1991 年由 Linus Torvalds 发起的内核项目，源码在 [kernel.org](https://www.kernel.org/)。严格说 Linux 只是内核，你装到机器上的是**发行版**：内核加上一整套用户空间程序、包管理器和默认配置。
+Linux 是 Linus Torvalds 在 1991 年发起的内核项目，源码在 [kernel.org](https://www.kernel.org/)。严格地说，Linux 只是内核。你装到电脑上的是发行版，也就是内核加上一整套用户程序、包管理器和默认配置。
 
-发行版之间的差别主要在包管理器和默认组件，这就是本站命令为什么常要按发行版分开写：
+发行版之间主要差在包管理器和默认组件，所以本站的安装命令常常按发行版分开写：
 
 | 发行版系   | 代表                | 包管理器 |
 | ---------- | ------------------- | -------- |
@@ -41,86 +37,84 @@ Linux 是 1991 年由 Linus Torvalds 发起的内核项目，源码在 [kernel.o
 | Red Hat 系 | Fedora、RHEL、Rocky | `dnf`    |
 | Arch 系    | Arch、Manjaro       | `pacman` |
 
-内核相同，所以 `PATH`、权限、路径写法这些底层规则在各发行版之间是一致的。
+各发行版用的是同一个内核，`PATH`、权限和路径写法这些底层规则都一样。
 
 ### macOS
 
-macOS 的内核与底层系统是 Darwin，Apple 以开源形式发布，[XNU 内核的源码](https://github.com/apple-oss-distributions/xnu)在 GitHub 上。Darwin 融合了 Mach 微内核与 BSD 的用户空间，因此 macOS 的终端行为更接近 BSD 而非 Linux。
+macOS 的底层系统叫 Darwin，Apple 把它开源了，[XNU 内核的源码](https://github.com/apple-oss-distributions/xnu)放在 GitHub 上。按 XNU 自己的说明，它是混合内核，由 Mach 内核和 FreeBSD 的部分组件组成，macOS 和 iOS 都用它。所以 macOS 终端里的很多命令跟 BSD 一样，跟 Linux 不一样。
 
-这带来一个实际后果：**同名命令在 macOS 和 Linux 上参数未必相同**。`sed`、`date`、`stat` 这几个尤其常见。网上给的命令在 Linux 上能跑而你的 Mac 报错，多半是这个原因，不是你敲错了。
+所以**同名命令在 macOS 和 Linux 上，参数不一定相同**，`sed`、`date`、`stat` 最常遇到。网上的命令在 Linux 上能运行，在你的 Mac 上报错，多半是这个原因，不是你输错了。
 
-iOS、iPadOS、watchOS 与 macOS 共用 Darwin 基础，这是 Apple 各平台开发工具能大量复用的原因。
+## Windows 一支
 
-## Windows 这一支
+早期的 MS-DOS 和建立在它上面的 Windows 9x 是一条线，Windows NT 是另外重新设计的一条线。MS-DOS 那条线早就停了，现在的 Windows 都属于 NT 这条线。
 
-早期的 MS-DOS 与建立在其上的 Windows 9x 是一条线，Windows NT 是另起炉灶的一条。今天你用的所有 Windows 都属于 NT 这条线，MS-DOS 那条早已终止。
-
-NT 独立设计了自己的文件系统、路径语法、权限模型和 API，与 Unix 那支不共享祖先。本站里 Windows 命令要单独写，根源在此，不是微软刻意与众不同。
+NT 有自己设计的文件系统、路径写法、权限模型和 API，跟 Unix 没有共同的祖先。所以本站的 Windows 命令要单独写。
 
 ### WSL
 
-[适用于 Linux 的 Windows 子系统](https://learn.microsoft.com/en-us/windows/wsl/about)让你在 Windows 上直接跑一个真正的 Linux 环境。开发场景下它很常用：你在 WSL 里按 Linux 的方式操作，本站所有标着 Linux 的命令都适用。
+[适用于 Linux 的 Windows 子系统](https://learn.microsoft.com/en-us/windows/wsl/about)（WSL）能在 Windows 上运行真正的 Linux 环境。写代码时很多人用它。在 WSL 里，你按 Linux 的方式操作，本站标着 Linux 的命令都能用。
 
-有一处要留意：WSL 里的文件系统和 Windows 的是两套。跨着边界读写文件会慢，而且会碰上下一节说的换行符与大小写问题。把项目放在 WSL 自己的文件系统里通常更省事。
+WSL 里的文件和 Windows 的文件在两套文件系统上。跨过这条边界读写文件比较慢，还会碰到后面讲的换行符和大小写问题。[微软的 WSL 文件系统文档](https://learn.microsoft.com/en-us/windows/wsl/filesystems)也建议，在 Linux 命令行里工作时，把文件放在 WSL 的文件系统里。
 
-## 分歧一：路径怎么写
+## 路径的写法
 
-Unix 一支用正斜杠 `/` 分隔路径，从根目录 `/` 开始。
+Unix 一支用正斜杠 `/` 分隔路径，路径从根目录 `/` 开始。
 
-Windows 用反斜杠 `\`，并且路径前面有盘符。[微软的文件命名文档](https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file)写明反斜杠用于分隔路径各部分，同时列出了一批不能用在文件名里的保留字符：
+Windows 用反斜杠 `\` 分隔路径，路径前面还有盘符，例如 `C:\`。[微软的文件命名文档](https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file)规定了这一点，还列出了文件名里不能用的字符：
 
 ```text
 < > : " / \ | ? *
 ```
 
-注意 `:` 和 `?` 在这份名单里。Unix 系统允许它们出现在文件名中，所以一个在 Linux 上合法的文件名，同步到 Windows 可能根本创建不出来。
+`:` 和 `?` 也在里面。Unix 允许文件名里有这两个字符，所以在 Linux 上合法的文件名，同步到 Windows 时可能根本建不出来。
 
-多数程序在 Windows 上也接受正斜杠，写跨平台的脚本时用 `/` 通常更稳妥。
+Windows 上的多数程序也认正斜杠。写跨平台的脚本时，用 `/` 通常更稳。
 
-## 分歧二：换行符
+## 换行符
 
-文本文件的换行，Unix 一支用一个 `LF` 字符，Windows 传统上用 `CR` 加 `LF` 两个字符。
+文本文件里每行的结尾，Unix 一支用一个 `LF` 字符，Windows 传统上用 `CR` 和 `LF` 两个字符。
 
-这个差异影响协作。Windows 上的成员修改一个文件中的一行并提交后，Git 可能显示整个文件都改变了，因为每一行的结尾字符都不同。
+这会影响协作。Windows 上的成员只改了一行就提交，Git 却可能显示整个文件都变了，因为每一行的结尾字符都换了。
 
-Git 提供了 `core.autocrlf` 和 `.gitattributes` 来处理，具体做法见 [Git 的理念与模型](/tutorial/git-concepts)。本仓库的处理方式以仓库根目录的配置为准。
+Git 用 `core.autocrlf` 和 `.gitattributes` 处理这个问题，做法见 [Git 的理念与模型](/tutorial/git-concepts)。本仓库怎么处理，以仓库根目录的配置为准。
 
-## 分歧三：大小写敏不敏感
+## 文件名的大小写
 
-Unix 一支的文件系统区分大小写，`README.md` 和 `readme.md` 是两个不同的文件。
+Unix 一支的文件系统通常区分大小写，`README.md` 和 `readme.md` 是两个文件。
 
-Windows 默认不区分。微软的文档直接写着：
+Windows 默认不区分。微软的文档写的是：
 
 > Do not assume case sensitivity.
 
-同一份文档补充说，NTFS 本身支持 POSIX 的大小写语义，但这不是默认行为。macOS 的默认文件系统同样不区分大小写，尽管它属于 Unix 一支。
+同一份文档还说，NTFS 支持 POSIX 那样区分大小写，但默认不这么做。macOS 虽然属于 Unix 一支，它的默认文件系统也不区分大小写。
 
-这条最容易在 Git 里出事故。你在 Mac 上把 `Readme.md` 改名为 `readme.md`，Git 可能认为什么都没变；而 Linux 上的 CI 会因为找不到文件而失败。改名要用 `git mv`，不要在访达或资源管理器里直接改。
+这一条最容易让 Git 出问题。你在 Mac 上把 `Readme.md` 改名成 `readme.md`，Git 可能认为什么都没变，而 Linux 上的 CI 找不到文件，就会失败。改名时用 `git mv`，不要在访达或文件资源管理器里直接改。
 
-## 分歧四：权限与可执行
+## 权限和可执行文件
 
-Unix 一支给每个文件记录读、写、执行三类权限，一个文件能不能执行由权限位决定。
+Unix 一支给每个文件记三种权限：读、写、执行。文件能不能执行，看它的执行权限。
 
-Windows 用另一套访问控制机制，一个文件能不能执行主要看扩展名（`.exe`、`.ps1` 等），而不是权限位。
+Windows 用另一套访问控制机制。文件能不能执行，主要看扩展名，例如 `.exe` 和 `.ps1`。
 
-后果之一是脚本的可执行位在跨平台协作中容易丢。Git 会记录这一位，但从 Windows 提交时它未必被正确保留。
+所以跨平台协作时，脚本的执行权限容易丢。Git 会记录这个权限，但从 Windows 提交时不一定能保留下来。
 
-另一个后果见[终端、shell 与 PATH](/tutorial/terminal-shell-and-path#windows-上脚本跑不起来)：Windows 默认不允许运行 PowerShell 脚本，那是执行策略在管，与文件权限无关。
+Windows 默认不让运行 PowerShell 脚本，这是执行策略管的，跟文件权限无关，见[终端、shell 与 PATH](/tutorial/terminal-shell-and-path#windows-上脚本跑不起来)。
 
-## 这些差异在本站文档里的体现
+## 本站文档怎么处理这些差异
 
-| 你会看到的写法                      | 原因                                 |
-| ----------------------------------- | ------------------------------------ |
-| 命令分 macOS / Linux / Windows 三栏 | 两支血脉的命令集不同                 |
-| Linux 再按 apt / dnf / pacman 分    | 发行版的包管理器不同                 |
-| macOS 单列而不与 Linux 合并         | macOS 沿袭 BSD，同名命令参数常有出入 |
-| 文件名一律小写、用连字符            | 绕开大小写与保留字符两处分歧         |
+| 你会看到的写法                             | 原因                                     |
+| ------------------------------------------ | ---------------------------------------- |
+| 命令分成 macOS / Linux 和 Windows 两栏     | 两支系统的命令不同                       |
+| macOS 和 Linux 的命令不一样时，再分成两栏  | macOS 的很多命令来自 BSD，参数常常不一样 |
+| Linux 的安装命令按 apt、dnf、pacman 分开写 | 各发行版的包管理器不同                   |
+| 文件名一律用小写字母和连字符               | 避开大小写和保留字符两处差异             |
 
 ## 延伸阅读
 
-- [The Open Group 的 UNIX 页面](https://www.opengroup.org/membership/forums/platform/unix)，UNIX 标准与认证的归口
-- [POSIX.1-2024](https://pubs.opengroup.org/onlinepubs/9799919799/)，本站多处引用的接口规范
-- [kernel.org](https://www.kernel.org/)，Linux 内核官方站点
+- [The Open Group 的 UNIX 页面](https://www.opengroup.org/membership/forums/platform/unix)，UNIX 标准和认证
+- [POSIX.1-2024](https://pubs.opengroup.org/onlinepubs/9799919799/)，本站多处引用的接口标准
+- [kernel.org](https://www.kernel.org/)，Linux 内核官方网站
 - [Apple 开源的 XNU 内核](https://github.com/apple-oss-distributions/xnu)
 - [WSL 官方文档](https://learn.microsoft.com/en-us/windows/wsl/about)
 - [微软的文件命名规则](https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file)
