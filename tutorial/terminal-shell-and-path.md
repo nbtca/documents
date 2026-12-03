@@ -7,21 +7,17 @@ maintainers:
 
 # 终端、shell 与 PATH
 
-弄清你敲下一行命令之后，shell 到底做了哪几件事。
+这篇讲你输入一行命令以后，shell 做了哪些事。
 
 ## 概览
 
-“终端命令”这个说法把三样东西混在了一起。
+平时说的“终端命令”，其实牵涉到三样东西。终端模拟器是那个窗口程序，负责显示文字、接收键盘输入，它自己不执行命令。macOS 上常用的是 Terminal 和 iTerm2，Windows 上是 Windows Terminal，Linux 的各个桌面环境都自带一个。shell 读取你输入的那一行，解析以后交给对应的程序去执行，zsh、bash、fish 和 PowerShell 都是 shell。命令本身可以是 `git`、`curl` 这样独立的程序，也可以是 shell 自己实现的内建命令。
 
-- **终端模拟器**是那个窗口程序，负责画字符、收键盘。它不执行任何命令。macOS 上是 Terminal 或 iTerm，Windows 上是 Windows Terminal，Linux 上各桌面环境自带一个。
-- **shell** 是读你那一行输入、解析并派活的解释器。zsh、bash、fish、PowerShell 都是 shell。
-- **命令**是 `git`、`curl` 这些独立的可执行文件，或者由 shell 自己实现的内建命令。
+配置写在 shell 里，所以换一个终端模拟器，配置不用改，换 shell 才要改。
 
-换终端模拟器，你的配置一行都不用改。换 shell 才需要改。
+macOS 的默认 shell 是 zsh。[Apple 的说明](https://support.apple.com/en-us/102360)写的是“Starting with macOS 10.15, your Mac uses zsh as the default login shell and interactive shell”。多数 Linux 发行版默认用 bash，Windows 上是 PowerShell。
 
-macOS 的默认 shell 是 zsh，[Apple 的说明](https://support.apple.com/en-us/102360)是“Starting with macOS 10.15, your Mac uses zsh as the default login shell and interactive shell”。多数 Linux 发行版默认 bash。Windows 上是 PowerShell。
-
-先确认你在用哪个：
+查看你的默认 shell，或者 PowerShell 的版本：
 
 ::: code-group
 
@@ -35,21 +31,17 @@ $PSVersionTable.PSVersion
 
 :::
 
-Windows 上还要分清两代。系统自带的是 **Windows PowerShell 5.1**，版本号以 `5.1` 开头；另外单独安装的 **PowerShell 7** 以 `7.` 开头。两者在若干处行为不同，下面会分别标出。
+Windows 上的 PowerShell 有两代。系统自带的是 Windows PowerShell 5.1，版本号以 `5.1` 开头。另外安装的 PowerShell 7 版本号以 `7.` 开头。两代有几处行为不同，下文会分别注明。
 
 ## shell 怎么找到一个命令
 
-你敲 `git`，shell 并不是直接去磁盘上找。它按一个固定的优先级依次查，用第一个命中的。
+你输入 `git` 以后，shell 按固定的顺序一处一处找，用第一个找到的。
 
-**zsh 与 bash** 先看是不是内建命令或函数，不是的话按 `PATH` 里的目录从左到右查找。这套次序由 POSIX 的 [Command Search and Execution](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_01_04) 规定。
+zsh 和 bash 先看这个名字是不是别名、函数或内建命令，都不是，再按 `PATH` 里的目录从左到右找同名程序。POSIX 的 [Command Search and Execution](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_01_04) 一节规定了这个顺序。
 
-**PowerShell** 的顺序不一样。[官方文档](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_command_precedence)写明是：
+PowerShell 的顺序按[官方文档](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_command_precedence)是别名、函数、cmdlet，最后才是外部程序。别名排在最前面，所以在 Windows PowerShell 5.1 里输入 `curl`，运行的不是 curl，而是 `Invoke-WebRequest`。[5.1 版的文档](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/invoke-webrequest?view=powershell-5.1)写明它有 `iwr`、`curl`、`wget` 三个别名，而它的参数跟真正的 curl 完全不同。详见[计算机网络与代理](/tutorial/computer-networking-and-proxies#powershell-用户要多注意两点)。
 
-> Alias → Function → Cmdlet → External executable files
-
-别名排在最前面。所以在 Windows PowerShell 5.1 中输入 `curl`，运行的不是 curl，而是 `Invoke-WebRequest`。[该版本的文档](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/invoke-webrequest?view=powershell-5.1)列出它有 `iwr`、`curl`、`wget` 三个别名。它的参数与真正的 curl 完全不同。相关细节见[计算机网络与代理](/tutorial/computer-networking-and-proxies#powershell-用户要多注意两点)。
-
-查一个名字实际会跑什么：
+查一个名字实际会运行什么：
 
 ::: code-group
 
@@ -68,81 +60,79 @@ $env:PATH -split [IO.Path]::PathSeparator
 
 :::
 
-`PATH` 里的目录用什么分隔，两边不同：macOS 与 Linux 用冒号，Windows 用分号。上面那条 PowerShell 命令用 `[IO.Path]::PathSeparator` 取当前平台的分隔符，不用你记。
+`PATH` 里的多个目录，macOS 和 Linux 用冒号分隔，Windows 用分号分隔。上面的 PowerShell 命令用 `[IO.Path]::PathSeparator` 取当前系统的分隔符，你不用记。
 
 ## 装了新版本却没生效
 
-`type -a` 或 `Get-Command -All` 列出多行，说明 `PATH` 里有多个同名程序，排在前面的赢。一台装过 Homebrew 的 Mac 上，输出可能是这样：
+`type -a` 或 `Get-Command -All` 列出好几行，说明 `PATH` 里有好几个同名程序，排在前面的那个会被执行。在装过 Homebrew 的 Mac 上，zsh 里运行 `type -a git`，输出可能是这样：
 
 ```text
-Application  git  /opt/homebrew/bin/git
-Application  git  /usr/bin/git
+git is /opt/homebrew/bin/git
+git is /usr/bin/git
 ```
 
-Homebrew 装的那个排在系统自带的前面，`git --version` 报的就是它的版本。要换成另一个，你调整 `PATH` 的顺序，而不是反复重装。
+Homebrew 装的 Git 排在系统自带的前面，所以 `git --version` 显示的是 Homebrew 那个的版本。想用另一个，就调整 `PATH` 里目录的顺序，反复重装没有用。
 
-zsh 还会把查找结果缓存进一张哈希表。你装了新命令而 shell 仍指向旧路径时，用 [`rehash`](https://zsh.sourceforge.io/Doc/Release/Shell-Builtin-Commands.html) 清掉这份缓存。
+zsh 还会把找到的路径记在一张表里。装了新命令，shell 却还指向旧路径时，运行 [`rehash`](https://zsh.sourceforge.io/Doc/Release/Shell-Builtin-Commands.html) 清掉这张表。
 
 ## 配置写了却不生效
 
-原因几乎总是同一个：你把配置写进了这次没有被读到的那个文件。三种 shell 读哪些文件、什么时候读，规则差别很大。
+这几乎总是因为配置写进了一个这次启动没有读的文件。三种 shell 读哪些文件、什么时候读，规则差别很大。
+
+shell 启动时有两个互相独立的属性。login shell 是登录时启动的那个 shell，例如用 `ssh` 登录服务器。interactive shell 是等你输入命令的 shell。一个 shell 可以两者都是，也可以只是其中一个，或者都不是，例如运行脚本的 shell。
 
 ### zsh
 
-[zsh 手册](https://zsh.sourceforge.io/Doc/Release/Files.html#Startup_002fShutdown-Files)定义的顺序是**全部依次读**，不是选一个：
+[zsh 手册](https://zsh.sourceforge.io/Doc/Release/Files.html#Startup_002fShutdown-Files)规定，下面这些文件只要满足条件，都会按顺序读取：
 
-1. `/etc/zshenv`，总是读，手册写明 this cannot be overridden；
-2. `~/.zshenv`，总是读；
-3. 是 login shell 时：`/etc/zprofile`，然后 `~/.zprofile`；
-4. 是 interactive shell 时：`/etc/zshrc`，然后 `~/.zshrc`；
-5. 是 login shell 时：`/etc/zlogin`，然后 `~/.zlogin`。
+1. `/etc/zshenv`，总是读，手册说 this cannot be overridden。
+2. `~/.zshenv`，总是读。
+3. login shell 读 `/etc/zprofile`，然后读 `~/.zprofile`。
+4. interactive shell 读 `/etc/zshrc`，然后读 `~/.zshrc`。
+5. login shell 读 `/etc/zlogin`，然后读 `~/.zlogin`。
 
-两处容易搞错。login 和 interactive 是两个独立属性，可以同时成立、只成立一个、或者都不成立。`.zlogin` 排在 `.zshrc` **之后**，名字看着像最先执行，实际最后。
+`.zlogin` 的名字看起来像最先读，实际排在 `.zshrc` 后面。
 
-手册还说明，上面的 `~` 实为 `$ZDOTDIR`，你没设置它时才回退到 `$HOME`。
+上面的 `~` 其实是 `$ZDOTDIR`，没有设置 `ZDOTDIR` 时才用 `$HOME`。
 
 ### bash
 
-[GNU Bash 手册](https://www.gnu.org/software/bash/manual/bash.html#Bash-Startup-Files)的规则和 zsh 不同，是**三选一**：
+bash 的规则跟 zsh 不同。按 [GNU Bash 手册](https://www.gnu.org/software/bash/manual/bash.html#Bash-Startup-Files)，interactive login shell 先读 `/etc/profile`，再按顺序找 `~/.bash_profile`、`~/.bash_login` 和 `~/.profile`，**只读第一个存在且可读的文件**，后面的就不看了。不是 login 的 interactive shell 只读 `~/.bashrc`。
 
-作为 interactive login shell 启动时，先读 `/etc/profile`，然后在 `~/.bash_profile`、`~/.bash_login`、`~/.profile` 三者中读**第一个存在且可读的**，读到就不再看后面两个。
-
-作为 interactive 非 login shell 启动时，只读 `~/.bashrc`。
-
-这就是为什么手册建议你在 `~/.bash_profile` 里写上这一行：
+所以 login shell 不会读 `.bashrc`。手册建议在 `~/.bash_profile` 里加上这一行，让 login shell 也读 `.bashrc`：
 
 ```bash
 if [ -f ~/.bashrc ]; then . ~/.bashrc; fi
 ```
 
-否则你写在 `.bashrc` 里的东西，在 login shell 里不会被读到。
-
 ### PowerShell
 
-PowerShell 有[四个 profile 文件](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_profiles)，按作用范围区分。看你这台机器上它们各自在哪：
+PowerShell 有[四个 profile 文件](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_profiles)，按适用范围区分：所有用户还是当前用户，所有宿主程序还是当前宿主程序。查看它们在你电脑上的位置：
 
 ```powershell
 $PROFILE | Get-Member -MemberType NoteProperty | ForEach-Object { $_.Name; $PROFILE.($_.Name) }
 ```
 
-日常改的是 `CurrentUserCurrentHost`，也就是 `$PROFILE` 本身指向的那个。文件默认不存在，你需要先建：
+平时改的是 `CurrentUserCurrentHost`，也就是 `$PROFILE` 本身指向的那个文件。这个文件默认不存在，要先创建：
 
 ```powershell
 if (-not (Test-Path $PROFILE)) { New-Item -ItemType File -Path $PROFILE -Force }
 notepad $PROFILE
 ```
 
-### 三者对照
+### 三种 shell 对照
 
-| 场景             | zsh          | bash                      | PowerShell   |
-| ---------------- | ------------ | ------------------------- | ------------ |
-| 图形界面新开窗口 | 全部五步     | 三选一 + `.bashrc`        | `$PROFILE`   |
-| `ssh` 登录       | 全部五步     | 三选一                    | `$PROFILE`   |
-| 跑一个脚本       | 仅 `.zshenv` | 仅 `$BASH_ENV` 指向的文件 | 不读 profile |
+| 场景                         | zsh                   | bash                        | PowerShell   |
+| ---------------------------- | --------------------- | --------------------------- | ------------ |
+| login 加 interactive         | 五步都读              | 三个文件选一个读            | profile      |
+| 只是 interactive，不是 login | `.zshenv` 和 `.zshrc` | 只读 `.bashrc`              | profile      |
+| 运行脚本                     | 只读 `.zshenv`        | 只读 `$BASH_ENV` 指向的文件 | 也读 profile |
 
-放错文件的典型症状：手动 `source` 一次就正常、新开窗口又失效，或者反过来，脚本里找不到某个命令。
+新开的终端窗口是哪一行，要看终端程序的设置。运行 `echo $0`，输出以短横线开头，例如 `-zsh`，就是 login shell。`ssh` 登录得到的是 login shell。Linux 上的 [GNOME Terminal](https://help.gnome.org/users/gnome-terminal/stable/pref-login-shell.html.en) 要在设置里勾选 Run command as a login shell 才启动 login shell。PowerShell 只有加上 [`-NoProfile`](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pwsh) 才不读 profile。
 
-改完之后开一个新窗口，或者手动加载一次：
+文件放错的典型症状有两种。一种是手动 `source` 一次就正常，新开一个窗口又不行。另一种是在终端里能用的命令，脚本里找不到。
+
+改完配置，新开一个窗口，或者在当前窗口重新加载：
 
 ::: code-group
 
@@ -158,7 +148,7 @@ source ~/.zshrc     # bash 换成 ~/.bashrc
 
 ## 环境变量为什么只对新开的程序生效
 
-shell 里的变量默认只属于当前 shell。你把它变成[环境变量](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap08.html#tag_08_01)之后，此后启动的子进程会拿到一份副本。
+在 shell 里设置的变量，默认只有当前 shell 能看到。把它设成[环境变量](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap08.html#tag_08_01)以后，从这个 shell 启动的程序会各得到一份副本。
 
 ::: code-group
 
@@ -176,15 +166,15 @@ Get-ChildItem Env:FOO
 
 :::
 
-三个结果由此而来：子进程拿到的是副本，它改了不影响你；你现在设置，对**已经在运行**的程序没有任何影响；关掉窗口，这些变量就没了。
+因为程序拿到的是副本，所以它改了变量，你的 shell 不受影响。你现在设置的变量，对已经在运行的程序也没有作用。关掉窗口，这些变量就没有了。
 
-代理环境变量的行为就是这条规则的直接后果，见[计算机网络与代理](/tutorial/computer-networking-and-proxies#为什么浏览器能通而终端不通)。
+代理相关的环境变量也遵循这条规则，见[计算机网络与代理](/tutorial/computer-networking-and-proxies#为什么浏览器能通而终端不通)。
 
-## 引号决定 shell 会不会动你的字符串
+## 引号决定 shell 会不会改动你的字符串
 
-命令行在执行前会被展开。zsh 的展开种类见[手册的 Expansion 一章](https://zsh.sourceforge.io/Doc/Release/Expansion.html)，对应 POSIX 的 [Word Expansions](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06)；其中[引号](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_02)决定哪些字符失去特殊含义，[字段拆分](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_05)决定展开结果按什么拆成多个参数，[模式匹配](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_14)定义 `*` `?` `[...]` 的含义。
+shell 执行命令之前，会先把命令行展开。zsh 有哪些展开，见[手册的 Expansion 一章](https://zsh.sourceforge.io/Doc/Release/Expansion.html)，POSIX 里对应的是 [Word Expansions](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06)。其中[引号](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_02)决定哪些字符不再有特殊含义，[字段拆分](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_06_05)决定展开的结果按什么拆成几个参数，[模式匹配](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_14)规定 `*`、`?` 和 `[...]` 的含义。
 
-在 zsh 与 bash 里，同一个字符串三种写法的处理不同：
+在 bash 里，同一个变量有三种写法，处理方式不同：
 
 | 写法      | 变量展开 | 通配符展开 | 按空格拆词 |
 | --------- | -------- | ---------- | ---------- |
@@ -192,24 +182,26 @@ Get-ChildItem Env:FOO
 | `"$file"` | 会       | 不会       | 不会       |
 | `'$file'` | 不会     | 不会       | 不会       |
 
-假设 `file` 的值是 `my notes.md`，那么 `rm $file` 会被拆成两个参数，删掉 `my` 和 `notes.md` 两样东西。`rm "$file"` 才是你想要的。**给变量加双引号，当成默认习惯。**
+假设 `file` 的值是 `my notes.md`，那么 `rm $file` 会拆成两个参数，删掉 `my` 和 `notes.md` 两个文件。你要的是 `rm "$file"`，所以引用变量时要习惯加上双引号。
 
-PowerShell 的规则不同，见 [about_quoting_rules](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_quoting_rules)。双引号中的变量会展开，单引号中的不会。PowerShell **不按空格拆分单词**，所以上面删错文件的问题不会在 PowerShell 中发生。
+zsh 默认不会对 `$file` 按空格拆词，也不会展开里面的通配符，除非打开了 [`SH_WORD_SPLIT` 和 `GLOB_SUBST` 选项](https://zsh.sourceforge.io/Doc/Release/Options.html)。但同一段命令可能拿到 bash 里运行，所以在 zsh 里也照样加双引号。
+
+PowerShell 的规则见 [about_quoting_rules](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_quoting_rules)。双引号里的变量会展开，单引号里的不会。PowerShell 不按空格拆分变量的值，所以上面删错文件的事不会发生。
 
 ## Windows 上脚本跑不起来
 
-Windows 默认不允许运行 PowerShell 脚本，你会看到一句包含 `cannot be loaded because running scripts is disabled` 的报错。这是[执行策略](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies)在起作用，不是你装错了东西。
+在 Windows 上运行 PowerShell 脚本，可能看到含有 `cannot be loaded because running scripts is disabled` 的报错。这是[执行策略](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies)不允许运行脚本，不是你装错了东西。在 Windows 客户端上，Windows PowerShell 5.1 默认的执行策略是 `Restricted`，不允许运行任何脚本。
 
 ```powershell
 Get-ExecutionPolicy -List                                  # 先看当前设置
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
 
-`RemoteSigned` 允许你本地写的脚本运行，从网上下载的则要求带签名。`-Scope CurrentUser` 只改你自己的账户，不需要管理员权限。
+`RemoteSigned` 允许运行你在本机写的脚本，从网上下载的脚本则要有签名。`-Scope CurrentUser` 只改你自己的账户，不需要管理员权限。
 
-## 退出码、管道与重定向
+## 退出码、管道和重定向
 
-命令结束时留下[退出码](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_08_02)，`0` 表示成功，非 `0` 表示失败。[管道](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_02)与[重定向](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_07)的语法同样由 POSIX 规定。
+命令结束时会留下一个[退出码](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_08_02)，`0` 表示成功，其他值表示失败。[管道](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_02)和[重定向](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_07)的语法也由 POSIX 规定。
 
 ::: code-group
 
@@ -226,7 +218,8 @@ cmd 2> file      # 只重定向错误输出
 ```powershell [Windows]
 $LASTEXITCODE    # 上一个外部程序的退出码
 $?               # 上一条命令是否成功，布尔值
-cmd1 -and cmd2   # 条件用 -and / -or，不是 && / ||（PowerShell 7 起也支持 && ||）
+cmd1; if ($?) { cmd2 }   # cmd1 成功才执行 cmd2
+cmd1 && cmd2     # PowerShell 7 起支持 && 和 ||
 cmd1 | cmd2      # 管道传的是对象，不是文本
 cmd > file       # 覆盖写入
 cmd >> file      # 追加
@@ -235,11 +228,11 @@ cmd 2> file      # 只重定向错误输出
 
 :::
 
-PowerShell 的管道传递的是**对象**而不是文本流，这是它与 zsh、bash 最根本的差别。`Get-Process | Where-Object CPU -gt 100` 里传过去的是进程对象，不是一段需要再解析的文字。
+PowerShell 和 zsh、bash 最大的差别在管道。PowerShell 的管道传的是对象，不是文本。`Get-Process | Where-Object CPU -gt 100` 传过去的是进程对象，不用再从一段文字里解析出 CPU 的值。[`&&` 和 `||`](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pipeline_chain_operators) 在 Windows PowerShell 5.1 里不能用，要写成上面 `if ($?)` 的形式。
 
 ## 按需开关代理
 
-把代理变量写死进启动文件，代理没运行时你所有的联网命令都会失败。定义两个开关，需要时才打开：
+如果把代理变量直接写进启动文件，代理软件没运行时，所有联网的命令都会失败。可以定义两个函数当开关，需要时才打开代理：
 
 ::: code-group
 
@@ -270,7 +263,7 @@ function proxyoff {
 
 :::
 
-把 `PORT` 换成你本机代理实际监听的端口。写进交互时才读的那个文件（`.zshrc` / `.bashrc` / `$PROFILE`），不要写进 `.zprofile`。`proxyoff` 里把大小写两种都清掉，原因见[计算机网络与代理](/tutorial/computer-networking-and-proxies#同一个变量-不同程序读法不同)。
+把 `PORT` 换成你电脑上代理软件实际监听的端口。函数要写进 interactive shell 会读的文件，也就是 `.zshrc`、`.bashrc` 或 `$PROFILE`，不要写进 `.zprofile`。`proxyoff` 把大写和小写的变量名都清掉了，原因见[计算机网络与代理](/tutorial/computer-networking-and-proxies#同一个变量-不同程序读法不同)。
 
 ## 常用命令对照
 
@@ -288,13 +281,13 @@ function proxyoff {
 | 在文本中查找             | `grep`                  | `Select-String`                          |
 | 用文件管理器打开当前目录 | `open .` / `xdg-open .` | `explorer .`                             |
 
-PowerShell 为其中多数命令预设了 `ls`、`cd`、`cat` 这类别名，你按 Unix 习惯敲通常也能用。别名的具体指向仍以 `Get-Alias` 为准。
+PowerShell 给其中多数命令预设了 `ls`、`cd`、`cat` 这样的别名，按 Unix 的习惯输入通常也能用。某个别名到底指向哪个命令，用 `Get-Alias` 查。
 
-删除操作不进回收站。执行前先用列目录的命令确认路径，删目录时尤其如此。
+用命令删除的文件不进回收站。删除前先列出目录内容，确认路径没错，删目录时尤其要小心。
 
 ## 延伸阅读
 
 - [zsh 手册](https://zsh.sourceforge.io/Doc/Release/index.html)
 - [GNU Bash 手册](https://www.gnu.org/software/bash/manual/bash.html)
 - [PowerShell 文档](https://learn.microsoft.com/en-us/powershell/)
-- [POSIX.1-2024 Shell Command Language](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html)，三种 shell 共同的底线行为
+- [POSIX.1-2024 Shell Command Language](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html)，三种 shell 共同遵循的基本行为
