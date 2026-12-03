@@ -176,6 +176,116 @@
           "path": "tutorial/assets/editor-lint.webp",
           "title": "编辑器的格式检查",
           "notes": "Captured from the documents editor in local dev mode (pnpm docs:dev) and https://docs.nbtca.space, 2026-12-03."
+        },
+        {
+          "path": "tutorial/assets/win11-device-manager-unknown.webp",
+          "title": "设备管理器：未知设备",
+          "notes": "Captured from Windows 11 26H2 zh-cn (build 26300) in a QEMU test VM, 2026-12-03."
+        },
+        {
+          "path": "tutorial/assets/win11-explorer-show-extensions.webp",
+          "title": "文件资源管理器：显示文件扩展名",
+          "notes": "Captured from Windows 11 26H2 zh-cn (build 26300) in a QEMU test VM, 2026-12-03."
+        },
+        {
+          "path": "tutorial/assets/win11-oobe-network.webp",
+          "title": "OOBE：联网界面",
+          "notes": "Captured from Windows 11 26H2 zh-cn (build 26300) in a QEMU test VM, 2026-12-03."
+        },
+        {
+          "path": "tutorial/assets/win11-oobe-network-no-internet.webp",
+          "title": "OOBE：出现“我没有 Internet 连接”",
+          "notes": "Captured from Windows 11 26H2 zh-cn (build 26300) in a QEMU test VM, 2026-12-03."
+        },
+        {
+          "path": "tutorial/assets/win11-oobe-privacy.webp",
+          "title": "OOBE：隐私设置",
+          "notes": "Captured from Windows 11 26H2 zh-cn (build 26300) in a QEMU test VM, 2026-12-03."
+        },
+        {
+          "path": "tutorial/assets/win11-settings-power.webp",
+          "title": "电源设置",
+          "notes": "Captured from Windows 11 26H2 zh-cn (build 26300) in a QEMU test VM, 2026-12-03."
+        },
+        {
+          "path": "tutorial/assets/win11-setup-disk-partitions.webp",
+          "title": "安装程序：新建分区后",
+          "notes": "Captured from Windows 11 26H2 zh-cn (build 26300) in a QEMU test VM, 2026-12-03."
+        },
+        {
+          "path": "tutorial/assets/win11-setup-disk-unallocated.webp",
+          "title": "安装程序：未分配空间",
+          "notes": "Captured from Windows 11 26H2 zh-cn (build 26300) in a QEMU test VM, 2026-12-03."
+        },
+        {
+          "path": "tutorial/assets/win11-setup-edition.webp",
+          "title": "安装程序：选择映像",
+          "notes": "Captured from Windows 11 26H2 zh-cn (build 26300) in a QEMU test VM, 2026-12-03."
+        },
+        {
+          "path": "tutorial/assets/win11-setup-install-option.webp",
+          "title": "安装程序：选择安装选项",
+          "notes": "Captured from Windows 11 26H2 zh-cn (build 26300) in a QEMU test VM, 2026-12-03."
+        },
+        {
+          "path": "tutorial/assets/win11-setup-installing.webp",
+          "title": "安装程序：正在安装",
+          "notes": "Captured from Windows 11 26H2 zh-cn (build 26300) in a QEMU test VM, 2026-12-03."
+        },
+        {
+          "path": "tutorial/assets/win11-setup-language.webp",
+          "title": "安装程序：选择语言",
+          "notes": "Captured from Windows 11 26H2 zh-cn (build 26300) in a QEMU test VM, 2026-12-03."
+        },
+        {
+          "path": "tutorial/assets/win11-setup-product-key.webp",
+          "title": "安装程序：产品密钥",
+          "notes": "Captured from Windows 11 26H2 zh-cn (build 26300) in a QEMU test VM, 2026-12-03."
+        },
+        {
+          "path": "tutorial/assets/win11-setup-requirements-fail.webp",
+          "title": "安装程序：不满足系统要求",
+          "notes": "Captured from Windows 11 26H2 zh-cn (build 26300) in a QEMU test VM, 2026-12-03."
+        },
+        {
+          "path": "tutorial/assets/win11-taskmgr-performance.webp",
+          "title": "任务管理器：性能",
+          "notes": "Captured from Windows 11 26H2 zh-cn (build 26300) in a QEMU test VM, 2026-12-03."
+        },
+        {
+          "path": "tutorial/assets/win11-taskmgr-processes.webp",
+          "title": "任务管理器：进程",
+          "notes": "Captured from Windows 11 26H2 zh-cn (build 26300) in a QEMU test VM, 2026-12-03."
+        },
+        {
+          "path": "tutorial/assets/win11-taskmgr-startup.webp",
+          "title": "任务管理器：启动应用",
+          "notes": "Captured from Windows 11 26H2 zh-cn (build 26300) in a QEMU test VM, 2026-12-03."
+        },
+        {
+          "path": "tutorial/assets/win11-update-pause.webp",
+          "title": "Windows 更新：暂停日期",
+          "notes": "Captured from Windows 11 26H2 zh-cn (build 26300) in a QEMU test VM, 2026-12-03."
+        },
+        {
+          "path": "tutorial/assets/win11-update-settings.webp",
+          "title": "Windows 更新设置",
+          "notes": "Captured from Windows 11 26H2 zh-cn (build 26300) in a QEMU test VM, 2026-12-03."
+        },
+        {
+          "path": "tutorial/assets/win11-download-iso.webp",
+          "title": "微软下载页的 ISO 选项",
+          "notes": "Captured from https://www.microsoft.com/zh-cn/software-download/windows11, 2026-12-03."
+        },
+        {
+          "path": "tutorial/assets/win11-download-language.webp",
+          "title": "微软下载页的语言选择",
+          "notes": "Captured from https://www.microsoft.com/zh-cn/software-download/windows11, 2026-12-03."
+        },
+        {
+          "path": "tutorial/assets/win11-media-creation-tool.webp",
+          "title": "微软下载页的媒体创建工具",
+          "notes": "Captured from https://www.microsoft.com/zh-cn/software-download/windows11, 2026-12-03."
         }
       ]
     },
